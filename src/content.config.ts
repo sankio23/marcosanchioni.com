@@ -20,6 +20,10 @@ const blog = defineCollection({
     // Built and reachable by its URL, but kept out of the blog list, the RSS
     // feed and search engines: for sharing a post privately before release.
     unlisted: z.boolean().default(false),
+    // A recurring series (e.g. "Readings"): shown as a badge on the post and in the index.
+    series: z.string().optional(),
+    // "light" for a white header (e.g. a book with a white cover): dark text, white scrim.
+    heroTheme: z.enum(['dark', 'light']).default('dark'),
   }),
 });
 

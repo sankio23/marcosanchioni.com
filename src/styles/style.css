@@ -331,6 +331,16 @@ h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; }
 .post-meta { font-family: var(--display); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: .8rem; }
 .post-item p { color: var(--ink-soft); max-width: 72ch; }
 .post-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .9rem; }
+.series-badge {
+  display: inline-flex; align-items: center; gap: .4em;
+  margin-right: .7rem; padding: .16rem .62rem .16rem .5rem;
+  background: var(--accent); color: var(--accent-ink);
+  border-radius: 999px;
+  font-family: var(--display); font-size: .7rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; line-height: 1.5;
+  text-shadow: none; vertical-align: .08em;
+}
+.series-badge svg { width: 1.05em; height: 1.05em; flex: none; }
 .tag { font-family: var(--display); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(182,240,74,.35); border-radius: 999px; padding: .18rem .7rem; }
 
 .prose { max-width: 72ch; font-family: var(--serif); font-size: 1.08rem; line-height: 1.78; color: var(--ink-soft); }
