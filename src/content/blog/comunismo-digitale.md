@@ -3,9 +3,9 @@ title: "Comunismo digitale"
 description: "Maurizio Ferraris, Einaudi, 2025. Everyone who lives online produces value, and Ferraris proposes to redistribute it according to need rather than merit."
 date: 2026-12-08
 series: "Readings"
-heroTheme: "light"
+heroPosition: "85% 50%"
 hero: "/assets/comunismo-digitale-hero.webp"
-heroAlt: "The lettering of the cover of Maurizio Ferraris's Comunismo digitale (Einaudi, 2025), on white."
+heroAlt: "The cover of Maurizio Ferraris's Comunismo digitale (Einaudi, 2025)."
 thumb: "/assets/comunismo-digitale-thumb.webp"
 share: "/assets/comunismo-digitale-share.jpg"
 tags: ["digital capital", "political philosophy", "artificial intelligence"]
@@ -47,7 +47,7 @@ The political part of the book is built on a trilemma of digital freedom, which 
 
 He does not stop there. The third option needs a state willing to give up the means of control that technology offers it, and citizens who are equally well disposed, and Ferraris does not expect such a gentlemen's agreement to happen, in totalitarian regimes or in democratic ones. Digital communism starts from this difficulty. It keeps the alliance between citizens and institutions, but it rests on consumption rather than on good will: private vices put to work for a public virtue, i.e. redistribution, in a formula that recalls Mandeville's fable of the bees.
 
-The idea I found most interesting concerns merit. In an industrial society one receives according to what one does: income, and much of social standing, depend on work. Documedial capital breaks this link, because everyone produces data, including people who do not work. An unemployed person still searches, buys and moves around, and so still produces value. What produces value is being alive, i.e. having a body and needs and consuming in order to meet them. Hence the titles of two chapters, "To each according to their needs" and "Consumers of the world, unite!". If value comes from needs, it is need, and not merit, that gives a title to a share of it. Ferraris also uses need to separate natural from artificial intelligence, and I come back to this point in [The Other Apple](/blog/the-other-apple/).
+The idea I found most interesting concerns merit. In an industrial society one receives according to what one does: income, and much of social standing, depend on work. Documedial capital breaks this link, because everyone produces data, including people who do not work. An unemployed person still searches, buys and moves around, and so still produces value. What produces value is being alive, i.e. having a body and needs and consuming in order to meet them. Hence the titles of two chapters, "To each according to their needs" and "Consumers of the world, unite!". If value comes from needs, it is need, and not merit, that gives a title to a share of it. Ferraris also uses need to separate natural from artificial intelligence: a living being has to decide in time because it needs something, whereas a machine has no needs of its own.
 
 The proposal itself involves three parties. Some people produce data, do not use them and have no particular needs. A platform collects these data and capitalizes them. Other people also produce data that they do not use, but they need resources, and these resources can come from the platform. Ferraris calls it a communist platform, and he wants the rules of redistribution to be written into the contract that each citizen signs when handing over their data. The freedom he has in mind is a substantial one, since one can be perfectly free and lack everything, like a homeless man sleeping in the streets of San Francisco, a short drive from Silicon Valley.
 
@@ -55,7 +55,7 @@ Ferraris states the difficulties as questions. How do you convince people to don
 
 Throughout the book Ferraris keeps knowledge, technology and politics together. A theory of what a document is leads to a theory of value, and the theory of value leads to a proposal about who should receive it. For the same reason he calls his position political rather than ethical. He does not trust an ethics of artificial intelligence made of good intentions or of principles written into machines, and he prefers to ask who pays and who benefits. His answer is the people who produce the data, rather than a few billionaires or a state that watches them.
 
-I am not convinced by everything. I am not sure that data will remain the main source of value, now that so much depends on computing power, and I do not see how a redistribution of this kind could be obtained from the largest platforms. I will come back to both questions in another note.
+I am not convinced by everything. I am not sure that data will remain the main source of value, now that so much depends on computing power, and I do not see how a redistribution of this kind could be obtained from the largest platforms. I will come back to both questions in another note. Still, it is a good book, short and clear, and it asks a question that few philosophers ask so directly: who should receive the value that all of us produce online. I recommend reading it.
 
 [^book]: M. Ferraris, *Comunismo digitale. Una proposta politica*, Einaudi, 2025, not yet translated into English. Translations from the Italian are mine.
 
