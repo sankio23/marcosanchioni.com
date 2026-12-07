@@ -55,7 +55,7 @@ Ferraris states the difficulties as questions. How do you convince people to don
 
 Throughout the book Ferraris keeps knowledge, technology and politics together. A theory of what a document is leads to a theory of value, and the theory of value leads to a proposal about who should receive it. For the same reason he calls his position political rather than ethical. He does not trust an ethics of artificial intelligence made of good intentions or of principles written into machines, and he prefers to ask who pays and who benefits. His answer is the people who produce the data, rather than a few billionaires or a state that watches them.
 
-I am not convinced by everything. I am not sure that data will remain the main source of value, now that so much depends on computing power, and I do not see how a redistribution of this kind could be obtained from the largest platforms. I will come back to both questions in another note. Still, it is a good book, short and clear, and it asks a question that few philosophers ask so directly: who should receive the value that all of us produce online. I recommend reading it.
+I am not convinced by everything. I am not sure that data will remain the main source of value, now that so much depends on computing power, and I do not see how a redistribution of this kind could be obtained from the largest platforms. Still, it is a good book, short and clear, and it asks a question that few philosophers ask so directly: who should receive the value that all of us produce online. I recommend reading it.
 
 [^book]: M. Ferraris, *Comunismo digitale. Una proposta politica*, Einaudi, 2025, not yet translated into English. Translations from the Italian are mine.
 
