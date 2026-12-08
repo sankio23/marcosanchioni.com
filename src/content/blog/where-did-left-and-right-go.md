@@ -75,7 +75,8 @@ where $v$ is the speed of the electron. The term in $\cos\theta$ is the one that
 </svg>
 <figcaption>The cobalt experiment and its parity image. Parity reverses the direction of every electron but leaves the spin of the nucleus as it is, since spin is an angular momentum. If parity were conserved, both pictures would describe possible experiments, and the electrons would go up and down in equal numbers. Only the left one occurs.</figcaption>
 </figure>
- In mid-January 1957, before the news had reached him, Pauli wrote to Victor Weisskopf that he did not believe "that the Lord is a weak left-hander" and that he was ready to bet a large sum on a symmetric result.[^pauli] Fortunately he had not placed the bet. Lee and Yang received the Nobel Prize that same year; Wu did not.
+
+In mid-January 1957, before the news had reached him, Pauli wrote to Victor Weisskopf that he did not believe "that the Lord is a weak left-hander" and that he was ready to bet a large sum on a symmetric result.[^pauli] Fortunately he had not placed the bet. Lee and Yang received the Nobel Prize that same year; Wu did not.
 
 What the cobalt experiment shows is that the two mirror versions of the decay are not equally possible. It does not say which of them is the left one. The word enters through a convention that goes back to our bodies. Physicists fix the direction of a rotation with the right-hand rule: curl the fingers of the right hand in the sense of the rotation, and the thumb gives the direction of the spin. Without a right hand to point at, the convention cannot be stated.
 
@@ -85,7 +86,7 @@ This is where my own work on the question starts. In the theory that absorbed Wu
 
 $$\psi = \psi_L + \psi_R .$$
 
-The part of the weak force responsible for beta decay acts on $\psi_L$ only. The labels $L$ and $R$ stand for left and right. The two kinds are distinguished by no figure and no direction in space. They correspond to two ways in which the symmetries of spacetime can act on a particle, and no change of description turns one into the other. Space has to allow the distinction, since it must have a consistent orientation, but it is the same space in a world with parity violation and in a world without it. The difference lies in the matter and in the way the weak force reads it.
+The part of the weak force responsible for beta decay acts on $\psi_L$ only. The labels $L$ and $R$ stand for left and right. The two components are distinguished by no figure and no direction in space. They correspond to two ways in which the symmetries of spacetime can act on a particle, and no change of description turns one into the other. Space has to allow the distinction, since it must have a consistent orientation, but it is the same space in a world with parity violation and in a world without it. The difference lies in the matter and in the way the weak force reads it.
 
 What survives of Kant's hands is the structure he isolated: two kinds, exchanged by a mirror, joined by no continuous motion, and distinguished by nothing intrinsic. The names still come from our hands. If this is right, 1957 left Kant's question open and moved it from space to matter. I am writing this up as a paper, and I will come back to it here when it is finished.
 
