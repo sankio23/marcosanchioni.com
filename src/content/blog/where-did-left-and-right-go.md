@@ -3,12 +3,9 @@ title: "Where Did Left and Right Go?"
 description: "In 1957 a cobalt experiment showed that the weak interaction tells a process from its mirror image. A note on what it means to say that nature distinguishes left from right, from Kant's hands to the Ozma problem."
 date: 2026-12-15
 hero: "/assets/where-did-left-and-right-go-hero.webp"
-heroAlt: "Pieces of electrolytically refined cobalt metal next to a polished one-centimetre cobalt cube, on a pale grey background."
+heroAlt: "Drawing of the cobalt experiment and its parity image: two nuclei inside coils, each with its spin pointing up, separated by a dashed mirror line. On the left most electrons fly downwards, on the right upwards."
 thumb: "/assets/where-did-left-and-right-go-thumb.webp"
 share: "/assets/where-did-left-and-right-go-share.jpg"
-heroCredit: "Cobalt metal, photograph by Alchemist-hp, Wikimedia Commons, Free Art License"
-heroCreditUrl: "https://commons.wikimedia.org/wiki/File:Kobalt_electrolytic_and_1cm3_cube.jpg"
-heroTheme: "light"
 tags: ["philosophy of physics", "parity", "Kant"]
 unlisted: true
 ---
