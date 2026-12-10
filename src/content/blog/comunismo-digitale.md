@@ -1,7 +1,7 @@
 ---
 title: "Comunismo digitale"
 description: "Maurizio Ferraris, Einaudi, 2025. Everyone who lives online produces value, and Ferraris proposes to redistribute it according to need rather than merit."
-date: 2026-12-08
+date: 2026-12-09
 series: "Readings"
 heroPosition: "85% 50%"
 hero: "/assets/comunismo-digitale-hero.webp"
@@ -9,7 +9,6 @@ heroAlt: "The cover of Maurizio Ferraris's Comunismo digitale (Einaudi, 2025)."
 thumb: "/assets/comunismo-digitale-thumb.webp"
 share: "/assets/comunismo-digitale-share.jpg"
 tags: ["digital capital", "political philosophy", "artificial intelligence"]
-unlisted: true
 ---
 I read this book during a week off with my family, on the beaches of Tenerife.[^book] It is short, a hundred and sixty pages, and in it Maurizio Ferraris turns into a political proposal the philosophy of the web he has been building for some years, at least since *Documanità*.[^documanita] The proposal has a name, Webfare, and a research project in Turin that tries to put it into practice.
 
