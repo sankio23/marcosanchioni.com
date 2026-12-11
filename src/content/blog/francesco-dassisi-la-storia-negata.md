@@ -4,8 +4,9 @@ description: "Chiara Mercuri, Laterza, 2016. In 1266 the Franciscan Order destro
 date: 2026-12-12
 series: "Readings"
 unlisted: true
+heroPosition: "60% 0%"
 hero: "/assets/francesco-dassisi-hero.webp"
-heroAlt: "The cover of Chiara Mercuri's Francesco d'Assisi. La storia negata (Economica Laterza)."
+heroAlt: "Detail of the painted cross on the cover of Chiara Mercuri's Francesco d'Assisi. La storia negata (Economica Laterza)."
 thumb: "/assets/francesco-dassisi-thumb.webp"
 share: "/assets/francesco-dassisi-share.jpg"
 tags: ["history of Christianity", "tradition", "Francis of Assisi"]
