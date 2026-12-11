@@ -349,6 +349,16 @@ h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; }
 .prose h3 { font-family: var(--display); font-size: 1.2rem; color: var(--ink); margin-top: 2.2rem; }
 .prose ul, .prose ol { padding-left: 1.4rem; }
 .prose li + li { margin-top: .5rem; }
+.prose ol.notes { list-style: none; padding-left: 0; counter-reset: note; border-top: 1px solid var(--line-soft); }
+.prose ol.notes li { counter-increment: note; position: relative; padding: 1rem 0 1rem 3.2rem; border-bottom: 1px solid var(--line-soft); margin-top: 0; }
+.prose ol.notes li::before {
+  content: counter(note); position: absolute; left: 0; top: 1.05rem;
+  width: 2.1rem; height: 2.1rem; border-radius: 999px;
+  border: 1px solid rgba(182,240,74,.45); color: var(--accent);
+  font-family: var(--display); font-size: .9rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; line-height: 1;
+}
+.prose ol.notes strong { color: var(--ink); font-family: var(--display); font-weight: 600; font-size: .98rem; letter-spacing: .01em; }
 .prose blockquote {
   border-left: 2px solid var(--accent); padding-left: 1.4rem;
   color: var(--ink); font-style: italic;
