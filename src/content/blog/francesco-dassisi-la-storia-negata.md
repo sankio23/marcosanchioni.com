@@ -26,19 +26,15 @@ I do not think the decree of 1266 was wrong simply because it chose unity over p
 
 While I was asking myself when a change betrays a tradition, I read John Henry Newman's *Essay on the Development of Christian Doctrine*.[^newman] Newman wrote it in 1845, while he was deciding whether to leave the Church of England for the Catholic Church, and his problem was close to the one of the heir. Christian doctrine has changed over the centuries, and anything that lives in history changes. The question is how to tell a development, in which an idea unfolds what it already contained, from a corruption, in which it becomes something else while keeping the name.
 
-Newman did not answer with a definition. He proposed seven notes, i.e. signs that a change is a genuine development, to be read together:
+Newman did not answer with a definition. He proposed seven notes, i.e. signs that a change is a genuine development, to be read together. Three of them matter most for an heir:
 
 <ol class="notes">
 <li><strong>Preservation of type.</strong> The developed form is recognizable as the same thing, as an adult is recognizable in the child, even when the outward appearance has changed a great deal.</li>
-<li><strong>Continuity of principles.</strong> The principles that generated the idea at the start still operate in its later forms, even if the doctrines that express them have multiplied.</li>
-<li><strong>Power of assimilation.</strong> A living idea takes in material from its surroundings and makes it its own, without being dissolved by it.</li>
-<li><strong>Logical sequence.</strong> Looking back, the later form can be seen as a reasonable consequence of the earlier one, even if nobody deduced it in advance.</li>
 <li><strong>Anticipation of its future.</strong> Hints of the later form can be found early on, in isolated statements or practices.</li>
 <li><strong>Conservative action upon its past.</strong> A true development protects and confirms what came before it; a corruption contradicts or reverses it.</li>
-<li><strong>Chronic vigour.</strong> A corruption is usually short-lived, while a development keeps its strength over a long time.</li>
 </ol>
 
-Bonaventure would have accepted the principle. In a letter attributed to him, he compares the growth of the Order to that of the Church, which began with simple fishermen and later had great doctors. The disagreement is about which changes pass Newman's test, and the decree of 1266 fails the sixth note quite plainly.
+Bonaventure would have accepted the principle. In a letter attributed to him, he compares the growth of the Order to that of the Church, which began with simple fishermen and later had great doctors. The disagreement is about which changes pass Newman's test, and the decree of 1266 fails the third quite plainly.
 
 None of these notes settles the matter alone. What is essential in a founder is never fully stated, not even by the founder, and it shows itself only when something changes and the community recognizes itself, or does not, in what has changed. So an heir has to look at several things together: whether the change keeps the type, whether it was already there in germ, whether it bears fruit in places and cultures very different from the first ones, whether independent witnesses agree on what cannot be given up. Keeping the sources open is one of these signs, and in the story Mercuri tells it is the one that was missing. A change that acts conservatively on its past has nothing to fear from comparison with the earliest testimonies.
 
