@@ -1,7 +1,7 @@
 ---
 title: "The Other Apple"
 description: "What separates human from artificial intelligence is not creativity but initiative. A note on will, agentic systems, and who ethics is for, starting from a page of Maurizio Ferraris."
-date: 2026-12-11
+date: 2026-12-12
 hero: "/assets/the-other-apple-hero.webp"
 heroAlt: "A single red apple on a dark surface, lit from the side."
 heroCredit: "yasara hansani / Unsplash"
@@ -9,7 +9,6 @@ heroCreditUrl: "https://unsplash.com/photos/a-red-apple-on-a-table-O3IKpCG9eJE"
 thumb: "/assets/the-other-apple-thumb.webp"
 share: "/assets/the-other-apple-share.jpg"
 tags: ["artificial intelligence", "conscience", "agency"]
-unlisted: true
 ---
 
 In his recent book *Comunismo digitale*, which I discussed in [the previous note](/blog/comunismo-digitale/), Maurizio Ferraris has a short section called "The poisoned apple".[^ferraris] The image works on two levels. The data on which artificial intelligence is trained are our inheritance, and like the apple of Snow White, or the one of Turing, they can be poisoned, i.e. full of malice, prejudice and stupidity. However, the poison was put there by us, and it is we, not the machine, who decide to hand the apple to someone, or to eat it.
