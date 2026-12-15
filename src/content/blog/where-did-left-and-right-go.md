@@ -7,7 +7,6 @@ heroAlt: "Drawing of the cobalt experiment and its parity image: two nuclei insi
 thumb: "/assets/where-did-left-and-right-go-thumb.webp"
 share: "/assets/where-did-left-and-right-go-share.jpg"
 tags: ["philosophy of physics", "parity", "Kant"]
-unlisted: true
 ---
 
 Last June, reading Weinberg's *The Quantum Theory of Fields* with a group of colleagues, we spent a session on parity. For most of the twentieth century physicists took for granted that the laws of nature are indifferent to it. In 1957 this turned out to be false. The usual way of stating the result is that nature distinguishes left from right. Since then I have been trying to understand what that sentence means.
