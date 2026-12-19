@@ -1,9 +1,8 @@
 ---
 title: "Francesco d'Assisi. La storia negata"
 description: "Chiara Mercuri, Laterza, 2016. In 1266 the Franciscan Order destroyed every earlier life of its founder, and Mercuri rebuilds Francis from what his companions saved."
-date: 2026-12-12
+date: 2026-12-19
 series: "Readings"
-unlisted: true
 heroPosition: "60% 0%"
 hero: "/assets/francesco-dassisi-hero.webp"
 heroAlt: "Detail of the painted cross on the cover of Chiara Mercuri's Francesco d'Assisi. La storia negata (Economica Laterza)."
