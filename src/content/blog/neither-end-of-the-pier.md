@@ -95,13 +95,11 @@ Someone could reply that genetics would have got there alone, by extending its o
 
 So I would add something to Feynman's picture. The workers in between connect one step to another, and at times they also find truths that appear only there. They can do it because others have worked for a long time at a single step. Without Mendel's peas and without the microscope, there was nothing to connect.
 
-One example does not tell us how often this happens. Many meetings between disciplines produce a conference and little else, and from the outside the two kinds look similar at the beginning. To recognise the ones worth pursuing, we need a judgement about what we want to understand and why.
+I would call this transdisciplinarity. The word came into use around 1970, a few years after Feynman's lectures,[^piaget] and Basarab Nicolescu later gave it a wider sense: transdisciplinarity concerns what is between the disciplines, across them and beyond them.[^nicolescu] It is sometimes presented as a way of leaving the disciplines behind. The story of the chromosomes suggests something else. Geneticists and cytologists kept their methods, and each group learned from the other something about its own object.
 
-I wonder whether this judgement matters even more now that artificial intelligence does a growing part of scientific work. These systems are useful within a single discipline, and they can also find links between distant results, since they have read more than any of us. Looking for such links in the literature is an old idea: in 1986 Don Swanson connected fish oil and Raynaud's syndrome by reading two groups of papers that did not cite each other.[^swanson] A machine that had read both the geneticists and the cytologists might well have noticed the parallel that Sutton and Boveri noticed.
+This asks a lot of the people who do it. They need to know one discipline well enough to find truth in it, and they have to accept that another discipline may show them something new about the object they know best. Many meetings between disciplines produce a conference and little else, because two days are rarely enough. It takes places where people with different training work for years on the same question, and universities, organised as they are by departments, do not offer many. I believe that building such places is one of the most useful things a university can do today.
 
-But someone had to care about heredity in the first place, and to see why it mattered that the peas and the cells were about the same question. This concerns the sense of doing science, i.e. why we want to know something, and when we are ready to say that we have understood it. Perhaps this is why the competences of the workers in between are among the most human ones we have.
-
-Feynman puts beauty and hope at the far end of his pier. I think they are also among the reasons why people walk onto it, whichever step they then choose to work at.
+Feynman puts the fundamental laws at one end of his pier, and beauty and hope at the other. How they hold together is a question that belongs to no department. I think it is worth working on, and that we can only do it together.
 
 [^oppenheim]: P. Oppenheim and H. Putnam, "Unity of science as a working hypothesis", in H. Feigl, M. Scriven and G. Maxwell (eds.), *Minnesota Studies in the Philosophy of Science*, vol. II, University of Minnesota Press, 1958, 3–36. For a recent discussion, which defends a modest unity of science together with pluralism, see T. E. Tahko, [*Unity of Science*](https://doi.org/10.1017/9781108581417), Cambridge University Press, 2021.
 
@@ -121,4 +119,6 @@ Feynman puts beauty and hope at the far end of his pier. I think they are also a
 
 [^darden]: L. Darden and N. Maull, "Interfield theories", *Philosophy of Science* 44 (1977), 43–64.
 
-[^swanson]: D. R. Swanson, "Fish oil, Raynaud's syndrome, and undiscovered public knowledge", *Perspectives in Biology and Medicine* 30 (1986), 7–18.
+[^piaget]: See J. Piaget, "The epistemology of interdisciplinary relationships", in *Interdisciplinarity: Problems of Teaching and Research in Universities*, OECD, 1972, 127–139, from a seminar held in Nice in 1970.
+
+[^nicolescu]: B. Nicolescu, *Manifesto of Transdisciplinarity*, SUNY Press, 2002.
