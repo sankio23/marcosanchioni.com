@@ -1,6 +1,6 @@
 ---
 title: "Neither End of the Pier"
-description: "Feynman thought that we understand the world by connecting its levels. A note on the truth found within the disciplines, and on the truth that appears only when they meet."
+description: "Feynman thought that we understand the world by connecting its levels. A note on Feynman and transdisciplinarity, and on the truth that disciplines find alone and together."
 date: 2026-12-20
 unlisted: true
 hero: "/assets/neither-end-of-the-pier-hero.webp"
@@ -95,11 +95,9 @@ Someone could reply that genetics would have got there alone, by extending its o
 
 There is something to add, then, to Feynman's picture. The workers in between connect one step to another, and at times they also find truths that appear only there. They can do it because others have worked for a long time at a single step. Without Mendel's peas and without the microscope, there was nothing to connect.
 
-The work of these people in between has a name, transdisciplinarity. The word came into use around 1970, a few years after Feynman's lectures,[^piaget] and Basarab Nicolescu later gave it a wider sense: transdisciplinarity concerns what is between the disciplines, across them and beyond them.[^nicolescu] It is sometimes presented as a way of leaving the disciplines behind. The story of the chromosomes suggests something else. Geneticists and cytologists kept their methods, and each group learned from the other something about its own object.
+Genetics and cytology were close neighbours, and a meeting like theirs is usually called interdisciplinary. Feynman's pier is much longer. He asks how the fundamental laws hold together with beauty and hope, and this question belongs to no department. It is a transdisciplinary question. Feynman does not use the word, which came into use around 1970, a few years after his lectures.[^piaget] For Basarab Nicolescu, a physicist like him, transdisciplinarity concerns what is between the disciplines, across them and beyond them,[^nicolescu] and Feynman's passage asks for something very close: to look at the whole, and to connect its levels up and down, without choosing one end.
 
-This asks a lot of the people who do it. They need to know one discipline well enough to find truth in it, and they have to accept that another discipline may show them something new about the object they know best. Many meetings between disciplines produce a conference and little else, because two days are rarely enough. It takes places where people with different training work for years on the same question, and universities, organised as they are by departments, do not offer many. I believe that building such places is one of the most useful things a university can do today.
-
-Feynman puts the fundamental laws at one end of his pier, and beauty and hope at the other. How they hold together is a question that belongs to no department. I think it is worth working on, and that we can only do it together.
+The chromosomes can still teach us something here. Geneticists and cytologists kept their methods, and each group learned something new about the object it knew best. Over a longer distance this is harder, and two days of conference are rarely enough. It takes places where people with different training work for years on the same question. I believe that building such places is one of the most useful things a university can do today.
 
 [^oppenheim]: P. Oppenheim and H. Putnam, "Unity of science as a working hypothesis", in H. Feigl, M. Scriven and G. Maxwell (eds.), *Minnesota Studies in the Philosophy of Science*, vol. II, University of Minnesota Press, 1958, 3–36. For a recent discussion, which defends a modest unity of science together with pluralism, see T. E. Tahko, [*Unity of Science*](https://doi.org/10.1017/9781108581417), Cambridge University Press, 2021.
 
