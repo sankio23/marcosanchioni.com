@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+// The label disappears at the first build after the talk.
+const delftUpcoming = new Date() < new Date('2027-01-26');
 ---
 
 <Layout title={'Talks — Marco Sanchioni'} description={'Invited lectures, conference talks and seminars by Marco Sanchioni in the philosophy and foundations of physics.'}>
@@ -19,6 +21,15 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <article class="pub reveal">
+        <div class="year">2027</div>
+        <div>
+          <h3>What Entanglement Does Not Carry: The Holevo Bound and the Structure of Quantum Correlations</h3>
+          <p class="meta">joint work with Niccolò Covoni · <span class="venue">TU Delft</span> · 25 January 2027</p>
+          {delftUpcoming && <p class="meta" style="margin-top:.3rem; color: var(--accent); font-weight:600;">Upcoming</p>}
+        </div>
+      </article>
+
+      <article class="pub reveal">
         <div class="year">2026</div>
         <div>
           <h3>Che cosa è indeterminato? Heisenberg e il significato delle relazioni di indeterminazione</h3>
@@ -32,7 +43,7 @@ import Layout from '../layouts/Layout.astro';
         <div>
           <h3>Remedy or Poison: Conscience and the Governance of Artificial Intelligence</h3>
           <p class="meta"><span class="venue">VII Uniservitate Global Symposium</span>, plenary session · Castel Gandolfo · 27 October 2026</p>
-          <div class="links"><a href="/blog/beyond-what-is-permitted/">Note</a></div>
+          <div class="links"><a href="/assets/Sanchioni-Remedy-or-Poison-full-text.pdf">Text (PDF)</a><a href="/assets/Sanchioni-Remedy-or-Poison-slides.pdf">Slides (PDF)</a><a href="/blog/beyond-what-is-permitted/">Note</a></div>
         </div>
       </article>
 
@@ -75,6 +86,7 @@ import Layout from '../layouts/Layout.astro';
         <div>
           <h3>The Meaning of Information in the Black Hole Information Paradox</h3>
           <p class="meta"><span class="venue">Perspectives on the Foundations of Information Theory and Statistical Mechanics</span> · Institute of Philosophy, Università della Svizzera italiana, Lugano · 9 May 2026</p>
+          <div class="links"><a href="/assets/Sanchioni-Black-Hole-Information-Lugano-2026-slides.pdf">Slides (PDF)</a></div>
         </div>
       </article>
 
