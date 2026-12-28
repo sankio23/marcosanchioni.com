@@ -1,0 +1,263 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/research.css';
+import ResearchPapers from '../../components/ResearchPapers.astro';
+
+const pips = [[-22, -24], [-22, 0], [-22, 24], [22, -24], [22, 0], [22, 24]];
+const wave = Array.from({ length: 81 }, (_, i) => `${i ? 'L' : 'M'}${(113 + i * 2.175).toFixed(1)} ${(130 + 13 * Math.sin((i / 80) * Math.PI * 8)).toFixed(1)}`).join('');
+const bell = Array.from({ length: 73 }, (_, i) => { const x = 20 + i * 5; return `${i ? 'L' : 'M'}${x} ${(230 - 130 * Math.exp(-(((x - 200) / 58) ** 2))).toFixed(1)}`; }).join('');
+
+const papers = [
+  {
+    year: '2026',
+    title: 'Entanglement, Relative Facts, and the Meaning of Information in Relational Quantum Mechanics',
+    href: 'https://link.springer.com/article/10.1007/s13194-026-00806-0',
+    meta: 'with Niccolò Covoni',
+    venue: 'European Journal for Philosophy of Science',
+    adds: 'What it means for one physical system to have information about another when nobody is there to read it. Our answer is entanglement.',
+  },
+  {
+    year: '2026',
+    title: 'The Problem of Generalized Measurements in Relational Quantum Mechanics',
+    href: 'https://link.springer.com/article/10.1007/s10773-026-06382-6',
+    meta: 'with Vincenzo Fano and Simone Salzano',
+    venue: 'International Journal of Theoretical Physics',
+    adds: 'Real measurements are weak, noisy or continuous. We reformulate the theory so that it applies to them directly.',
+  },
+  {
+    year: '2026',
+    title: 'Relational Unsharp Properties: A POVM-Based Ontology for Relational Quantum Mechanics',
+    href: 'https://link.springer.com/article/10.1007/s13194-026-00719-y',
+    meta: 'with Vincenzo Fano and Simone Salzano',
+    venue: 'European Journal for Philosophy of Science',
+    adds: 'What can be said of a system before it is measured? Preparing it is already an interaction, and gives it properties that are real and unsharp.',
+  },
+  {
+    year: '2026',
+    title: 'Relational Information: Towards a New Kind of Information in Quantum Mechanics',
+    href: 'https://link.springer.com/article/10.1007/s10701-026-00916-y',
+    meta: 'with Niccolò Covoni',
+    venue: 'Foundations of Physics',
+    adds: 'The same formula for entropy measures two different things: our uncertainty about a system, and the correlation between two systems.',
+  },
+  {
+    year: '2026',
+    title: 'Relational Quantum Mechanics and (Soft) Perspectivism',
+    href: 'https://link.springer.com/article/10.1007/s10701-025-00906-6',
+    meta: 'with Niccolò Covoni and Vincenzo Fano',
+    venue: 'Foundations of Physics',
+    adds: 'If facts are relative, is everything a matter of perspective? We compare the theory with QBism and argue that it remains realist.',
+  },
+  {
+    year: '2025',
+    title: 'Relational Properties and Relational Quantum Mechanics',
+    href: 'https://link.springer.com/article/10.1007/s10701-025-00867-w',
+    meta: 'with Vincenzo Fano',
+    venue: 'Foundations of Physics',
+    adds: 'An ontology for the theory. A quantum event always involves two systems and two properties, and new properties replace old ones.',
+  },
+  {
+    year: '2022',
+    title: 'On Entanglement as a Relation',
+    href: 'https://link.springer.com/article/10.1007/s13194-021-00439-5',
+    meta: 'with Enrico Cinti and Alberto Corti',
+    venue: 'European Journal for Philosophy of Science',
+    adds: 'Where this line begins. Entanglement is a relation in its own right, as distance is. EPSA Graduate Student Essay Prize and Giulio Giorello Prize.',
+  },
+  {
+    year: '2021',
+    title: 'How Many Properties of Spin Does a Particle Have?',
+    href: 'https://www.sciencedirect.com/science/article/pii/S0039368121001382',
+    meta: 'with Alberto Corti',
+    venue: 'Studies in History and Philosophy of Science',
+    adds: 'Textbooks speak of spin along x, y and z as if they were different properties. We argue that there is only one.',
+  },
+];
+---
+
+<Layout
+  title="Relational quantum mechanics — Marco Sanchioni"
+  description="Does an electron have properties of its own? Marco Sanchioni's research on relational quantum mechanics, entanglement, information and unsharp properties, with papers and work in progress."
+>
+  <section class="page-hero">
+    <div class="glow glow--silver glow--a" aria-hidden="true"></div>
+    <div class="wrap reveal">
+      <a href="/research" class="eyebrow">← Research lines</a>
+      <h1 class="question">Does an electron have properties of its own?</h1>
+      <p class="lead serif intro">
+        Relational quantum mechanics answers no: an electron has a position or a spin only in
+        relation to something else. I study what the world is like if this answer is right.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--paper2">
+    <div class="wrap">
+      <div class="prose reveal">
+        <h2 class="first">Facts are relative to systems</h2>
+        <p>
+          We are used to properties of this kind. A car has a speed relative to the road and another
+          relative to the train beside it, and it makes no sense to ask for its speed alone. In 1996
+          Carlo Rovelli proposed that in quantum mechanics this holds for all the properties that can
+          change. The observer has no special role: any physical system will do.
+        </p>
+        <p>
+          A thought experiment by Eugene Wigner shows what is at stake. A friend measures the spin of
+          an electron in a closed laboratory, while Wigner waits outside. Is there already a result?
+        </p>
+      </div>
+
+      <figure class="fig reveal" id="friend">
+        <fieldset class="views">
+          <legend>Choose the point of view</legend>
+          <div class="opts">
+            <label><input type="radio" name="view" value="1" checked />The friend</label>
+            <label><input type="radio" name="view" value="2" />Wigner</label>
+            <label><input type="radio" name="view" value="3" />Wigner, after he looks</label>
+          </div>
+          <svg viewBox="0 0 430 225" role="img" aria-label="A laboratory containing an electron and the friend, with Wigner outside. What is definite depends on the point of view chosen.">
+            <rect x="4" y="30" width="286" height="175" rx="14" class="s" />
+            <text x="4" y="18" class="t">laboratory</text>
+            <g class="v v2"><path d="M78 125H215" class="blob" /><path d="M78 125H215" class="ent" /><text x="146" y="82" text-anchor="middle" class="t t-hi">entangled</text></g>
+            <g class="v v1"><path d="M96 125H198" class="ent" /></g>
+            <g class="v v3"><path d="M292 125H362" class="ent" /></g>
+            <circle cx="78" cy="125" r="17" class="n-sys" /><circle cx="215" cy="125" r="17" class="n-sys" /><circle cx="380" cy="125" r="17" class="n-sys" />
+            <g class="v v1"><circle cx="215" cy="125" r="17" class="n-ref" /></g>
+            <g class="v v2 v3"><circle cx="380" cy="125" r="17" class="n-ref" /></g>
+            <g class="v v1 v3"><path d="M78 98V54M69 66L78 52L87 66" class="up" /><text x="98" y="72" class="t t-hi">spin up</text></g>
+            <g class="v v3"><text x="215" y="92" text-anchor="middle" class="t t-hi">“up”</text></g>
+            <text x="78" y="172" text-anchor="middle" class="t">electron</text><text x="215" y="172" text-anchor="middle" class="t">friend</text><text x="380" y="172" text-anchor="middle" class="t">Wigner</text>
+          </svg>
+        </fieldset>
+        <figcaption>
+          <span class="v v1">Relative to the friend, who has interacted with the electron, the spin is up.</span>
+          <span class="v v2">Relative to Wigner, who has interacted with neither, the electron has no definite spin. The electron and the friend are entangled.</span>
+          <span class="v v3">Wigner opens the door. Now, relative to him too, the spin has a value, and the friend's report matches it.</span>
+        </figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <p>
+          Both descriptions are correct, and there is no third one that contains them. This does not
+          make reality a matter of opinion. The facts are produced by interactions between physical
+          systems, whatever anybody believes. With Vincenzo Fano and Niccolò Covoni I have worked out
+          what kind of realism this is.
+        </p>
+
+        <h2>Information without a reader</h2>
+        <p>
+          Rovelli says that one system can have information about another, even if they are two
+          electrons. The expression is puzzling, since information is usually information for
+          someone. With Niccolò Covoni I have argued that here the word stands for something physical,
+          i.e. entanglement.
+        </p>
+      </div>
+
+      <figure class="fig reveal">
+        <div class="panels">
+          <svg viewBox="0 0 400 240" role="img" aria-label="Two dice joined by a rod, both showing six.">
+            <text x="0" y="18" class="t t-hi">Two dice on a rod</text>
+            <path d="M135 130H265" class="rod" />
+            {[90, 310].map((x) => (
+              <>
+                <rect x={x - 47} y="83" width="94" height="94" rx="14" class="n-sys" />
+                {pips.map(([a, b]) => <circle cx={x + a} cy={130 + b} r="6.5" class="dotc" />)}
+              </>
+            ))}
+            <text x="200" y="218" text-anchor="middle" class="t">fixed by the dice and the rod</text>
+          </svg>
+          <svg viewBox="0 0 400 240" role="img" aria-label="Two particles joined by a wavy line that stands for entanglement.">
+            <text x="0" y="18" class="t t-hi">Two entangled particles</text>
+            <path d={wave} class="ent" fill="none" />
+            <circle cx="90" cy="130" r="25" class="n-sys" /><circle cx="310" cy="130" r="25" class="n-sys" />
+            <text x="200" y="218" text-anchor="middle" class="t">belongs to the pair</text>
+          </svg>
+        </div>
+        <figcaption>Both pairs are correlated. The agreement of the dice can be read off from each die and the rod. Entanglement cannot be read off from the particles taken one by one.</figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <p>
+          Entanglement comes from an interaction, lasts after it, and limits what later interactions
+          can find. This is what a relational theory needs in order to say which relative facts are
+          possible.
+        </p>
+
+        <h2>Properties without sharp edges</h2>
+        <p>
+          And between one interaction and the next? Some say that the question has no meaning, others
+          that the electron has only tendencies, or that reality itself is indeterminate. With
+          Vincenzo Fano and Simone Salzano I have proposed another answer. Preparing an electron is
+          already an interaction, and it gives the electron properties that are real but unsharp:
+          being approximately here, moving approximately at this speed.
+        </p>
+      </div>
+
+      <figure class="fig reveal">
+        <div class="panels">
+          <svg viewBox="0 0 400 270" role="img" aria-label="A sharp position: a single point on a line.">
+            <text x="0" y="18" class="t t-hi">A sharp position</text>
+            <path d="M20 230H380" class="axis" /><path d="M200 230V70" class="c-done" />
+            <text x="200" y="260" text-anchor="middle" class="t">exactly here</text>
+          </svg>
+          <svg viewBox="0 0 400 270" role="img" aria-label="An unsharp position: a bell-shaped curve around a point.">
+            <text x="0" y="18" class="t t-hi">An unsharp position</text>
+            <path d={`${bell}Z`} class="fillc" /><path d="M20 230H380" class="axis" /><path d={bell} class="c-done" />
+            <text x="200" y="260" text-anchor="middle" class="t">approximately here</text>
+          </svg>
+        </div>
+        <figcaption>No instrument can prepare or find a particle at a mathematical point. An unsharp position is a precise property of its own, described by quantum theory without adding anything to it.</figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <h2>What I am working on</h2>
+        <p>
+          With Niccolò Covoni I am studying what entanglement does not do. It correlates two systems
+          more strongly than any classical link, and yet it carries no message by itself. A theorem by
+          Alexander Holevo sets the limit, and we ask what it tells us about the structure of quantum
+          correlations. The work will be presented in Delft in January 2027.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <ResearchPapers papers={papers} />
+      <div class="more-links reveal">
+        <div>
+          <h3>Elsewhere in quantum theory</h3>
+          <p>
+            On <a href="https://link.springer.com/article/10.1007/s10701-024-00797-z" target="_blank" rel="noopener">whether the wave function is real</a>,
+            and on <a href="https://link.springer.com/article/10.1007/s10701-025-00880-z" target="_blank" rel="noopener">the magnetic moment of the electron</a>.
+          </p>
+        </div>
+        <div>
+          <h3>In Italian</h3>
+          <p>
+            “Un'ontologia della relazione? Il caso della meccanica quantistica”, in <em>La Relazione</em>,
+            Città Nuova (SEFIR), 2025.
+          </p>
+        </div>
+        <div>
+          <h3>From the Notes</h3>
+          <p>
+            <a href="/blog/what-it-means-to-have-information/">What It Means for an Electron to Have Information</a><br />
+            <a href="/blog/what-is-indeterminate/">What Is Indeterminate?</a><br />
+            <a href="/blog/no-view-from-nowhere/">No View from Nowhere</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  #friend .v { display: none; }
+  #friend:has(input[value='1']:checked) .v1,
+  #friend:has(input[value='2']:checked) .v2,
+  #friend:has(input[value='3']:checked) .v3 { display: inline; }
+  .up { stroke: var(--accent); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .rod { stroke: var(--silver); stroke-width: 6; }
+  .fillc { fill: rgba(182,240,74,.16); }
+</style>

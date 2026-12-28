@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import '../../styles/research.css';
+import ResearchPapers from '../../components/ResearchPapers.astro';
 import { drawHole, drawCurve, caption } from '../../scripts/evaporation';
 const START = 0.8;
 
@@ -181,20 +183,8 @@ const papers = [
 
   <section class="band">
     <div class="wrap">
-      <div class="section-intro reveal"><h2>Papers</h2></div>
-      {
-        papers.map((p) => (
-          <article class="pub reveal">
-            <div class="year">{p.year}</div>
-            <div>
-              <h3><a href={p.href} target="_blank" rel="noopener">{p.title}</a></h3>
-              <p class="meta">{p.meta} · <span class="venue">{p.venue}</span></p>
-              <p class="abstract">{p.adds}</p>
-            </div>
-          </article>
-        ))
-      }
-      <div class="more reveal">
+      <ResearchPapers papers={papers} />
+      <div class="more-links reveal">
         <div>
           <h3>Books, in Italian</h3>
           <p>
@@ -241,46 +231,3 @@ const papers = [
     });
   }
 </script>
-
-<style>
-  .question { max-width: 17ch; }
-  .intro { max-width: 58ch; }
-  .prose .first { margin-top: 0; }
-  .fig { margin-block: clamp(2.2rem, 5vw, 3.6rem); max-width: 60rem; }
-  .fig svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .fig figcaption {
-    margin-top: 1rem; max-width: 62ch; min-height: 3.3em;
-    font-size: .95rem; color: var(--ink-soft);
-  }
-  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); }
-  .control { display: grid; gap: .5rem; margin-top: 1.2rem; max-width: 30rem; }
-  .control[hidden] { display: none; }
-  .control label { font-size: .9rem; color: var(--ink); font-weight: 500; }
-  .control input { width: 100%; accent-color: var(--accent); height: 2rem; cursor: pointer; }
-  .fig :global(.t) { font: 400 16px var(--body); fill: var(--ink-soft); }
-  .fig :global(.t-hi) { fill: var(--ink); font-weight: 600; }
-  .fig :global(.t-island) { font: 600 17px var(--body); fill: var(--ink); paint-order: stroke; stroke: #16200a; stroke-width: 5px; }
-  .fig :global(.hole) { fill: #000; stroke: var(--silver); stroke-width: 2; }
-  .fig :global(.island) { fill: rgba(182,240,74,.3); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; }
-  .fig :global(.q) { fill: var(--accent); }
-  .fig :global(.link) { stroke: var(--accent); stroke-opacity: .38; stroke-width: 1; }
-  .fig :global(.axis) { fill: none; stroke: var(--ink-dim); stroke-width: 1.2; }
-  .fig :global(.tick) { stroke: var(--ink-dim); stroke-width: 1; stroke-dasharray: 3 5; }
-  .fig :global(.c-hawking) { fill: none; stroke: var(--silver); stroke-width: 2; stroke-dasharray: 7 6; }
-  .fig :global(.c-page) { fill: none; stroke: var(--accent); stroke-opacity: .35; stroke-width: 3; }
-  .fig :global(.c-done) { fill: none; stroke: var(--accent); stroke-width: 3.5; }
-  .fig :global(.now) { fill: var(--ink); stroke: var(--bg-2); stroke-width: 3; }
-  .horizon { stroke: var(--ink-dim); stroke-width: 1.5; stroke-dasharray: 5 6; }
-  .ent { stroke: var(--accent); stroke-width: 3; }
-  .n-out { fill: var(--accent); }
-  .n-in { fill: var(--bg-2); stroke: var(--silver); stroke-width: 2.5; }
-  .blob { fill: none; stroke: rgba(182,240,74,.16); stroke-width: 58; stroke-linecap: round; }
-  .blob-core { fill: none; stroke: rgba(182,240,74,.55); stroke-width: 1.5; stroke-dasharray: 5 6; }
-  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.2rem; margin-top: 3rem; }
-  .more h3 { font-size: 1.05rem; margin-bottom: .6rem; }
-  .more p { font-size: .95rem; color: var(--ink-soft); }
-  @media (max-width: 700px) {
-    .panels { grid-template-columns: 1fr; }
-    .fig :global(.t) { font-size: 18px; }
-  }
-</style>

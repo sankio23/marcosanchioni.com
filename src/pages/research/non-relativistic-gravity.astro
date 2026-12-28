@@ -1,0 +1,191 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/research.css';
+import ResearchPapers from '../../components/ResearchPapers.astro';
+import { drawCone, drawField, captionCones } from '../../scripts/cones';
+const START = 0.5;
+
+const tests = [
+  ['Orbit of Mercury', true],
+  ['Bending of light by the Sun', true],
+  ['Clocks in a gravitational field', true],
+  ['Delay of radar signals', true],
+  ['An expanding universe', true],
+  ['Gravitational waves', false],
+] as const;
+
+const papers = [
+  {
+    year: '2025',
+    title: 'Non-Relativistic Background Independence and the Gauging of Spacetime Symmetries',
+    href: 'https://www.journals.uchicago.edu/doi/10.1086/739787',
+    meta: 'with Nicola Bamonti and Enrico Cinti',
+    venue: 'The British Journal for the Philosophy of Science',
+    adds: 'A spacetime that takes part in the physics is usually considered the great novelty of general relativity. We show that Newton–Cartan and Carrollian gravity have it too.',
+  },
+  {
+    year: '2024',
+    title: 'Underdetermination in Classic and Modern Tests of General Relativity',
+    href: 'https://link.springer.com/article/10.1007/s13194-024-00617-1',
+    meta: 'with William J. Wolf and James Read',
+    venue: 'European Journal for Philosophy of Science',
+    adds: 'What do the tests of general relativity test? Most of them are passed by other theories as well, including one with no relativity in it.',
+  },
+  {
+    year: '2016',
+    title: 'Lifshitz Hydrodynamics from Lifshitz Black Branes with Linear Momentum',
+    href: 'https://link.springer.com/article/10.1007/JHEP10(2016)120',
+    meta: 'with Jelle Hartong and Niels A. Obers',
+    venue: 'Journal of High Energy Physics',
+    adds: 'A physics paper from my first doctorate. It describes a fluid that behaves differently at rest and in motion, by means of a black hole in one more dimension.',
+  },
+];
+---
+
+<Layout
+  title="Non-relativistic gravity & spacetime — Marco Sanchioni"
+  description="Does curved spacetime need relativity? Marco Sanchioni's research on Newton–Cartan and Carrollian gravity, torsion and background independence, with papers and work in progress."
+>
+  <section class="page-hero">
+    <div class="glow glow--silver glow--a" aria-hidden="true"></div>
+    <div class="wrap reveal">
+      <a href="/research" class="eyebrow">← Research lines</a>
+      <h1 class="question">Does curved spacetime need relativity?</h1>
+      <p class="lead serif intro">
+        Einstein taught us to think of gravity as the geometry of spacetime. There are theories that
+        keep the geometry and give up relativity. I study them to understand which lessons of
+        general relativity concern relativity, and which concern gravity.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--paper2">
+    <div class="wrap">
+      <div class="prose reveal">
+        <h2 class="first">Changing the speed of light</h2>
+        <p>
+          In relativity nothing travels faster than light. Each event has therefore a cone: inside
+          it lies everything the event can influence, and everything that can have influenced it.
+          The shape of spacetime is, to a large extent, the pattern of these cones. We can ask what
+          happens to the pattern when the speed of light changes.
+        </p>
+      </div>
+
+      <figure class="fig reveal" id="cones">
+        <div class="panels">
+          <svg data-cone viewBox="0 0 400 340" role="img" aria-label="The light cone of one event. It closes into a vertical line when the speed of light goes to zero and opens into a horizontal line when it becomes infinite." set:html={drawCone(START)} />
+          <svg data-field viewBox="0 0 400 340" role="img" aria-label="The light cones of many events. They join into vertical lines at zero speed of light, and into horizontal slices at infinite speed." set:html={drawField(START)} />
+        </div>
+        <div class="control" hidden>
+          <label for="cones-c">Change the speed of light</label>
+          <input id="cones-c" type="range" min="0" max="100" value={START * 100} />
+          <div class="ends" aria-hidden="true"><span>zero</span><span>infinite</span></div>
+        </div>
+        <figcaption aria-live="polite">{captionCones(START)}</figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <p>
+          At one end we find the world of Newton, where all observers share the same present. In the
+          1920s Élie Cartan showed that Newton's gravity can also be written as the curvature of
+          this spacetime, and the geometry is now called Newton–Cartan. At the other end is a world
+          where nothing can move from its place. Jean-Marc Lévy-Leblond, who first described it,
+          named it after Lewis Carroll. Physicists use both today, from condensed matter to quantum
+          gravity.
+        </p>
+
+        <h2>Time can bend without relativity</h2>
+        <p>
+          In Cartan's geometry two identical clocks always agree. More recent versions add an
+          ingredient, called torsion: there is still one order of before and after, shared by
+          everyone, but the time measured between two moments depends on where the clock is.
+        </p>
+      </div>
+
+      <figure class="fig reveal">
+        <div class="panels">
+          {[false, true].map((torsion) => (
+            <svg viewBox="0 0 400 330" role="img" aria-label={torsion ? 'With torsion: between the same two moments, the clock near a mass ticks four times and the distant clock six times.' : 'Without torsion: the two clocks tick the same number of times between the same two moments.'}>
+              <text x="0" y="18" class="t t-hi">{torsion ? 'With torsion' : 'Without torsion'}</text>
+              {[0, 1, 2, 3, 4, 5].map((i) => <path d={`M0 ${50 + i * 46}H390`} class="tick" />)}
+              <path d="M110 40V290" class="s" /><path d="M300 40V290" class="s" />
+              {(torsion ? [0, 1, 2, 3].map((i) => 280 - i * 76.67) : [0, 1, 2, 3, 4, 5].map((i) => 280 - i * 46)).map((y) => <circle cx="110" cy={y} r="8" class="n-out" />)}
+              {[0, 1, 2, 3, 4, 5].map((i) => <circle cx="300" cy={280 - i * 46} r="8" class="n-out" />)}
+              <circle cx="42" cy="165" r="26" class="hole" />
+              <text x="110" y="320" text-anchor="middle" class="t">near a mass</text>
+              <text x="300" y="320" text-anchor="middle" class="t">far away</text>
+            </svg>
+          ))}
+        </div>
+        <figcaption>Two identical clocks. Each dashed line joins events that happen at the same time, and each dot is a tick. With torsion the clock near a mass runs slower, as it does in general relativity.</figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <p>
+          This matters for the evidence we have. With William Wolf and James Read I looked at the
+          experiments that are said to confirm general relativity. Most of them test one solution of
+          the theory, the field around a spherical mass, and a non-relativistic theory with torsion
+          has a solution of exactly the same form.
+        </p>
+      </div>
+
+      <figure class="fig reveal">
+        <table class="tests">
+          <thead><tr><th scope="col">Does the theory account for it?</th><th scope="col">General relativity</th><th scope="col">Newton–Cartan with torsion</th></tr></thead>
+          <tbody>
+            {tests.map(([name, ok]) => (
+              <tr><th scope="row">{name}</th><td class="yes">yes</td><td class={ok ? 'yes' : 'no'}>{ok ? 'yes' : 'no'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <figcaption>The theory in the last column is known as type II Newton–Cartan gravity. It has no gravitational waves, and these were detected for the first time in 2015.</figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <h2>What is special about general relativity?</h2>
+        <p>
+          The usual answer is background independence: spacetime is no longer a fixed stage, it acts
+          on matter and matter acts on it. Many approaches to quantum gravity take this as the main
+          lesson of Einstein's theory. With Nicola Bamonti and Enrico Cinti I have argued that the
+          lesson is more general. A spacetime takes part in the physics when its geometry is obtained
+          by making its symmetries local, in the way the other forces are obtained from theirs. This
+          can be done with the symmetries of relativity, and equally with those of Newton and
+          Carroll.
+        </p>
+
+        <h2>What I am working on</h2>
+        <p>
+          The first question is what exactly bends when time bends, in a theory where time and space
+          are separate. The second is what a universe looks like in a theory of this kind. The third
+          concerns teaching: if curvature and background independence belong to gravity in general, we
+          can explain more clearly to students what general relativity adds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <ResearchPapers papers={papers} />
+      <div class="more-links reveal">
+        <div>
+          <h3>Elsewhere on space and time</h3>
+          <p>
+            On <a href="https://link.springer.com/article/10.1007/s10701-025-00870-1" target="_blank" rel="noopener">a forgotten argument by Reichenbach</a>
+            about geometry, causality and the shape of space, with Enrico Cinti, Alberto Corti and Vincenzo Fano.
+          </p>
+        </div>
+        <div>
+          <h3>Related line</h3>
+          <p><a href="/research/black-holes">Quantum gravity &amp; black holes</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { wireSlider } from '../../scripts/slider';
+  import { drawCone, drawField, captionCones } from '../../scripts/cones';
+  wireSlider('cones', { cone: drawCone, field: drawField }, captionCones);
+</script>

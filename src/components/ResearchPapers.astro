@@ -1,0 +1,17 @@
+---
+interface Paper { year: string; title: string; href?: string; meta?: string; venue: string; adds?: string; }
+const { papers } = Astro.props as { papers: Paper[] };
+---
+<div class="section-intro reveal"><h2>Papers</h2></div>
+{
+  papers.map((p) => (
+    <article class="pub reveal">
+      <div class="year">{p.year}</div>
+      <div>
+        <h3>{p.href ? <a href={p.href} target="_blank" rel="noopener">{p.title}</a> : p.title}</h3>
+        <p class="meta">{p.meta && `${p.meta} · `}<span class="venue">{p.venue}</span></p>
+        {p.adds && <p class="abstract">{p.adds}</p>}
+      </div>
+    </article>
+  ))
+}

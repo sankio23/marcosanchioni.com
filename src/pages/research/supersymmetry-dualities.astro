@@ -1,0 +1,175 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/research.css';
+import ResearchPapers from '../../components/ResearchPapers.astro';
+import { drawR, drawDual, captionT } from '../../scripts/tduality';
+const START = 0.8;
+
+const papers = [
+  {
+    year: '2025',
+    title: 'Bridging Supersymmetry and the Spin–Statistics Theorem: A Quest for Emergence',
+    href: 'https://link.springer.com/article/10.1007/s11229-024-04895-3',
+    meta: 'with Enrico Cinti',
+    venue: 'Synthese',
+    adds: 'If the difference between the two kinds of particle is not fundamental, where does it come from? We argue that it appears at low energy, when supersymmetry is broken.',
+  },
+  {
+    year: '2024',
+    title: 'SUSY, Spin-Statistics, and All That',
+    href: 'https://www.journals.uchicago.edu/doi/abs/10.1086/730610',
+    meta: 'with Enrico Cinti',
+    venue: 'The British Journal for the Philosophy of Science',
+    adds: 'Where the argument of this page begins: two pillars of particle physics come into conflict, and there are two ways out.',
+  },
+  {
+    year: '2024',
+    title: 'Time, Spacetime and F-Theory',
+    href: 'https://link.springer.com/chapter/10.1007/978-3-031-61860-4_10',
+    meta: 'with Enrico Cinti',
+    venue: 'Time and Timelessness in Fundamental Physics and Cosmology, Springer',
+    adds: 'A version of string theory seems to have two time dimensions. We ask what makes a dimension a dimension of spacetime, and find only one time.',
+  },
+  {
+    year: '2021',
+    title: 'Phenomenological Strings and String Phenomenology',
+    meta: 'with Enrico Cinti',
+    venue: 'Epistemologia, Festschrift for Vincenzo Fano',
+  },
+];
+---
+
+<Layout
+  title="Supersymmetry & dualities — Marco Sanchioni"
+  description="When do two descriptions concern the same world? Marco Sanchioni's research on dualities, supersymmetry and the distinction between spacetime and matter, with papers and work in progress."
+>
+  <section class="page-hero">
+    <div class="glow glow--silver glow--a" aria-hidden="true"></div>
+    <div class="wrap reveal">
+      <a href="/research" class="eyebrow">← Research lines</a>
+      <h1 class="question">When do two descriptions concern the same world?</h1>
+      <p class="lead serif intro">
+        Modern physics contains theories that look different and agree on everything that can be
+        measured, and symmetries that turn one kind of thing into another. I study what they tell us
+        about what there is.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--paper2">
+    <div class="wrap">
+      <div class="prose reveal">
+        <h2 class="first">Large and small</h2>
+        <p>
+          Two theories are dual when each statement of one can be translated into a statement of the
+          other, with no difference in what they predict. The simplest example comes from string
+          theory. Suppose that one direction of space closes on itself, like a circle. A string can
+          move around the circle, and this costs more energy the smaller the circle is. It can also
+          be wrapped around it, like a rubber band, and this costs more energy the larger the circle
+          is.
+        </p>
+      </div>
+
+      <figure class="fig reveal" id="tdual">
+        <div class="panels">
+          <svg data-first viewBox="0 0 400 340" role="img" aria-label="A circle of radius R, with the energies a string can have on it." set:html={drawR(START)} />
+          <svg data-second viewBox="0 0 400 340" role="img" aria-label="A circle of radius one over R. The energies are the same, with moving and wrapping exchanged." set:html={drawDual(START)} />
+        </div>
+        <div class="key"><span>moving around the circle</span><span class="k-dash">wrapped around the circle</span></div>
+        <div class="control" hidden>
+          <label for="td-r">Change the radius R</label>
+          <input id="td-r" type="range" min="0" max="100" value={START * 100} />
+          <div class="ends" aria-hidden="true"><span>small</span><span>large</span></div>
+        </div>
+        <figcaption aria-live="polite">{captionT(START)}</figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <p>
+          A large circle and a small one have the same energies, with the two kinds of motion
+          exchanged, and no experiment made with strings can tell which of the two we live on. Is
+          there a fact about the size of the circle? In a <a href="/blog/t-duality-uncertainty/">recent
+          note</a> I suggested that at these scales the size of space depends on what one measures it
+          with.
+        </p>
+
+        <h2>Matter and force</h2>
+        <p>
+          The same kind of question arises with symmetries. Particles come in two families. Fermions,
+          such as electrons, make up matter, and two of them can never be in the same state. Bosons,
+          such as photons, carry the forces and like to be together. A famous theorem says that the
+          family is fixed by the spin of the particle.
+        </p>
+        <p>
+          Supersymmetry is a symmetry, proposed by theorists and not yet observed, that turns bosons
+          into fermions and fermions into bosons. In physics we usually take what a symmetry changes
+          to be a matter of description, and only what it leaves unchanged to be real. What becomes
+          then of the difference between the two families? With Enrico Cinti I have argued that there
+          are two possible answers.
+        </p>
+      </div>
+
+      <figure class="fig reveal">
+        <div class="panels">
+          <svg viewBox="0 0 400 230" role="img" aria-label="Boson and fermion drawn as two faces of one object, the supermultiplet.">
+            <text x="0" y="18" class="t t-hi">One object</text>
+            <rect x="80" y="62" width="240" height="106" rx="53" class="multi" />
+            <circle cx="140" cy="115" r="25" class="ghost" /><circle cx="260" cy="115" r="25" class="ghost" />
+            <text x="200" y="208" text-anchor="middle" class="t">supermultiplet</text>
+          </svg>
+          <svg viewBox="0 0 400 230" role="img" aria-label="Boson and fermion drawn as two distinct objects, connected by a symmetry.">
+            <text x="0" y="18" class="t t-hi">Two objects</text>
+            <circle cx="105" cy="115" r="29" class="n-out" /><circle cx="295" cy="115" r="29" class="n-sys" />
+            <path d="M152 115H248M163 106L151 115L163 124M237 106L249 115L237 124" class="s" />
+            <text x="105" y="208" text-anchor="middle" class="t">boson</text><text x="295" y="208" text-anchor="middle" class="t">fermion</text>
+          </svg>
+        </div>
+        <figcaption>Either the basic object is a single one, and boson and fermion are two ways of looking at it, or the two are really different and the difference cannot be observed. As long as supersymmetry is exact, physics alone does not choose.</figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <p>
+          The first answer leaves something to explain, since in our laboratories the two families
+          are very different. We have proposed that the difference emerges. Supersymmetry, if it
+          exists, is broken at the energies we can reach, and it is there that spin, and the two
+          families with it, acquire their meaning.
+        </p>
+
+        <h2>What I am working on</h2>
+        <p>
+          When supersymmetry is combined with gravity, it connects the graviton, which carries the
+          geometry of spacetime, with a fermion. Is there still a line between
+          spacetime and what it contains? This was the subject of a talk in Utrecht in 2025. I am also
+          working on what dualities tell us about length.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <ResearchPapers papers={papers} />
+      <div class="more-links reveal">
+        <div>
+          <h3>From the Notes</h3>
+          <p><a href="/blog/t-duality-uncertainty/">T-Duality and the Uncertainty Relations</a></p>
+        </div>
+        <div>
+          <h3>Related line</h3>
+          <p><a href="/research/black-holes">Quantum gravity &amp; black holes</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { wireSlider } from '../../scripts/slider';
+  import { drawR, drawDual, captionT } from '../../scripts/tduality';
+  wireSlider('tdual', { first: drawR, second: drawDual }, captionT);
+</script>
+
+<style>
+  .multi { fill: rgba(182,240,74,.16); stroke: var(--accent); stroke-width: 2.5; }
+  .ghost { fill: none; stroke: var(--ink-soft); stroke-width: 1.8; stroke-dasharray: 4 5; }
+</style>
