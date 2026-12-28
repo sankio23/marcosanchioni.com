@@ -13,6 +13,10 @@ export default defineConfig({
   // `/about` to it, so directory output is the safe format there.
   trailingSlash: 'ignore',
   build: { format: 'directory' },
+  // Outreach is offline for now: the page is kept in src/pages/_outreach.astro
+  // (Astro ignores names starting with `_`). To restore it, rename the file,
+  // drop this redirect and put the entry back in `nav` (src/data/site.ts).
+  redirects: { '/outreach': '/publications' },
   // Formulas are typeset by KaTeX at build time: the HTML ships already
   // laid out, so the site stays free of client-side JavaScript.
   markdown: {
