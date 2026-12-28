@@ -1,7 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const past = [
+const courses = [
+  {
+    when: '2026–27',
+    title: 'Game Theory',
+    where: 'MA course, Sophia University Institute, with Niccolò Covoni',
+    text: "From the prisoner's dilemma to reciprocity, relational goods and the Economy of Communion.",
+  },
   {
     when: '2025–26',
     title: 'Filosofia del linguaggio',
@@ -45,7 +51,7 @@ const schools = [
 
 <Layout
   title="Teaching — Marco Sanchioni"
-  description="Courses, summer schools and doctoral supervision by Marco Sanchioni at the Sophia University Institute, between physics, philosophy and game theory."
+  description="Courses, summer schools and doctoral supervision by Marco Sanchioni at the Sophia University Institute, between physics and philosophy."
 >
   <section class="page-hero">
     <div class="glow glow--accent glow--a" aria-hidden="true"></div>
@@ -61,46 +67,8 @@ const schools = [
 
   <section class="band band--paper2">
     <div class="wrap">
-      <div class="now reveal">
-        <div>
-          <p class="when">This year, 2026–27</p>
-          <h2>Game Theory</h2>
-          <p class="sub">Giochi, reciprocità, fraternità</p>
-          <p>
-            Two students have to share the work for an exam. Each does better by letting the other do
-            it, and if both reason in this way nobody does anything. Game theory studies situations
-            like this one, in which the result of my choice depends on yours.
-          </p>
-          <p>
-            The course starts from here and arrives at reciprocity: contracts, friendship and
-            gratuitousness in the work of Luigino Bruni, relational goods, the Economy of Communion.
-            It requires no background in economics, and only elementary mathematics.
-          </p>
-          <p class="with">MA course in Italian, with Niccolò Covoni.</p>
-        </div>
-        <figure>
-          <table>
-            <caption>The gift game</caption>
-            <thead><tr><td></td><th scope="col">Tommaso gives</th><th scope="col">Tommaso keeps</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Sara gives</th><td class="both">3, 3</td><td>1, 4</td></tr>
-              <tr><th scope="row">Sara keeps</th><td>4, 1</td><td class="nash">2, 2</td></tr>
-            </tbody>
-          </table>
-          <figcaption>
-            In each box, the first number is what Sara gets and the second what Tommaso gets.
-            Whatever the other does, each gets more by keeping, and they end up with 2 each. If both
-            gave, they would have 3.
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="section-intro reveal"><h2>Past courses</h2></div>
-      {past.map((c) => (
+      <div class="section-intro reveal"><h2>Courses</h2></div>
+      {courses.map((c) => (
         <article class="pub reveal row">
           <div class="year">{c.when}</div>
           <div>
@@ -114,7 +82,7 @@ const schools = [
     </div>
   </section>
 
-  <section class="band band--paper2">
+  <section class="band">
     <div class="wrap two">
       <div class="reveal">
         <h2>Summer school in Urbino</h2>
@@ -129,7 +97,7 @@ const schools = [
     </div>
   </section>
 
-  <section class="band">
+  <section class="band band--paper2">
     <div class="wrap two">
       <div class="reveal">
         <h2>Doctoral supervision</h2>
@@ -154,7 +122,7 @@ const schools = [
     </div>
   </section>
 
-  <section class="band band--paper2">
+  <section class="band">
     <div class="wrap reveal">
       <h2>Reading group</h2>
       <p class="solo">
@@ -167,24 +135,7 @@ const schools = [
 </Layout>
 
 <style>
-  .now { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2.4rem, 6vw, 5rem); align-items: center; }
-  .when { color: var(--accent); font-weight: 600; font-size: .95rem; }
-  .now h2 { margin: .5rem 0 .2rem; }
-  .sub { font-family: var(--serif); font-size: 1.25rem; color: var(--ink); }
-  .now p:not(.when, .sub), .two p, .solo { color: var(--ink-soft); max-width: 60ch; margin-top: 1.1rem; line-height: 1.7; }
-  .now .with { font-size: .95rem; }
-  figure { margin: 0; }
-  table { width: 100%; border-collapse: separate; border-spacing: .5rem; table-layout: fixed; }
-  caption { text-align: left; font-weight: 600; color: var(--ink); padding: 0 0 .5rem .5rem; }
-  th { font-weight: 500; font-size: .92rem; color: var(--ink-soft); padding: .3rem; }
-  tbody th { text-align: left; }
-  tbody td {
-    height: 5.2rem; text-align: center; font-size: 1.35rem; font-weight: 600; color: var(--ink-soft);
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-  }
-  tbody td.both { color: var(--accent); border-color: var(--accent); }
-  tbody td.nash { color: var(--ink); border-color: var(--silver); }
-  figcaption { margin: .8rem 0 0 .5rem; font-size: .92rem; color: var(--ink-soft); line-height: 1.6; }
+  .two p, .solo { color: var(--ink-soft); max-width: 60ch; margin-top: 1.1rem; line-height: 1.7; }
   .row { padding: 1.4rem 0; }
   .row .meta { margin-bottom: 0; }
   .row .abstract { margin-top: .55rem; }
@@ -194,5 +145,5 @@ const schools = [
   .two li:has(.y) { justify-content: flex-start; flex-wrap: nowrap; }
   .two .y { color: var(--accent); font-weight: 600; }
   .two strong { color: var(--ink); font-weight: 600; }
-  @media (max-width: 860px) { .now, .two { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 </style>
