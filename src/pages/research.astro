@@ -1,58 +1,50 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const lines = [
+// Main lines. `href` is set once the line has its own page.
+const main = [
   {
-    n: '01',
+    id: 'holes',
+    href: '/research/black-holes',
     title: 'Quantum gravity & black holes',
-    body: 'The paradoxes surrounding black holes — information loss, firewalls, holographic reconstruction — as a window into quantum gravity.',
+    body: 'What happens to what falls into a black hole? The information paradox, firewalls and islands, and what they say about space.',
   },
   {
-    n: '02',
+    id: 'gravity',
+    title: 'Non-relativistic gravity & spacetime',
+    body: 'What spacetime looks like outside the relativistic setting: Newton–Cartan and Carrollian geometries, torsion, and the structure of time.',
+  },
+  {
+    id: 'relational',
     title: 'Relational quantum mechanics',
-    body: 'Quantum mechanics approached as a genuinely relational theory: measurement, entanglement, and the ontological status of quantum information.',
+    body: 'Do physical systems have properties of their own, or only in relation to other systems? Measurement, entanglement and the meaning of information.',
   },
   {
-    n: '03',
-    title: 'Non-relativistic gravity & spacetime structure',
-    body: 'What spacetime looks like outside the relativistic setting — Newton–Cartan and Carrollian geometries, torsion, and the structure of time.',
+    id: 'dualities',
+    title: 'Supersymmetry & dualities',
+    body: 'When two theories look different and say the same thing, what is the world like? Superspace, dualities, and the distinction between spacetime and matter.',
   },
+];
+
+const others = [
   {
-    n: '04',
-    title: 'Supersymmetry & supergravity',
-    body: 'The ontology of supersymmetric theories: superspace, supermanifolds, and the geometry–matter distinction in supergravity.',
-  },
-  {
-    n: '05',
     title: 'EFT & emergence',
-    body: 'How physical structure emerges across scales — effective field theories, renormalization, and higher-form symmetries.',
+    body: 'How physical structure emerges across scales: effective field theories, renormalization, and higher-form symmetries.',
   },
   {
-    n: '06',
-    title: 'Dualities',
-    body: 'When two theories are physically equivalent, what do they share? The work focuses on duality, inter-theory relations, and their ontological limits.',
-  },
-  {
-    n: '07',
     title: 'Meta-ontology & realism',
-    body: 'What does realism about fundamental physics require? The work develops Progress Crucial Realism — grounded in the indispensable structures of physical theories.',
+    body: 'What does realism about fundamental physics require? The work develops Progress Crucial Realism, grounded in the indispensable structures of physical theories.',
   },
   {
-    n: '08',
     title: 'Ethics & philosophy of AI',
-    body: 'How should institutions — scientific, educational, civic — respond to generative AI? The work is developed within the AI Oath project, on ethical standards for responsible AI use.',
-  },
-  {
-    n: '09',
-    title: 'Quantum information & information theory',
-    body: 'What is information in quantum mechanics? The work develops a notion of relational information grounded in entanglement rather than epistemic states, distinguishing it from QBism, Wheeler’s “it from bit”, and standard communication-theoretic accounts.',
+    body: 'How should scientific, educational and civic institutions respond to generative AI? Developed within the AI Oath project.',
   },
 ];
 ---
 
 <Layout
   title="Research — Marco Sanchioni"
-  description="Nine research lines in the foundations and philosophy of physics: quantum gravity and black holes, relational quantum mechanics, non-relativistic gravity, supersymmetry, emergence, dualities, meta-ontology, philosophy of AI, and quantum information."
+  description="Research lines in the foundations and philosophy of physics: quantum gravity and black holes, non-relativistic gravity, relational quantum mechanics, supersymmetry and dualities."
 >
   <section class="page-hero">
     <div class="glow glow--silver glow--a" aria-hidden="true"></div>
@@ -60,36 +52,99 @@ const lines = [
       <span class="eyebrow">Research</span>
       <h1>Research lines</h1>
       <p class="lead serif" style="max-width:58ch;">
-        Nine connected lines of work in the foundations and philosophy of physics, from the
-        interior of black holes to the conditions under which realism about fundamental
-        theories remains defensible.
+        I work on the foundations and philosophy of physics. Four main lines, and a few others that
+        grow out of them.
       </p>
     </div>
   </section>
 
   <section class="band band--paper2">
     <div class="wrap">
-      <div class="grid-research">
+      <div class="lines">
         {
-          lines.map((l) => (
-            <article class="rcard reveal">
-              <span class="num">{l.n}</span>
-              <h2>{l.title}</h2>
-              <p>{l.body}</p>
-            </article>
-          ))
+          main.map((l) => {
+            const Tag = l.href ? 'a' : 'div';
+            return (
+              <Tag href={l.href} class:list={['line', 'reveal', l.href && 'line--open']}>
+                <svg viewBox="0 0 200 120" aria-hidden="true">
+                  {l.id === 'holes' && (
+                    <>
+                      <circle cx="100" cy="60" r="30" fill="#000" class="s" />
+                      <circle cx="100" cy="60" r="21" class="a dash" />
+                      {[[48, 30], [38, 72], [62, 100], [140, 22], [164, 58], [146, 96], [104, 12], [84, 14]].map(([x, y]) => <circle cx={x} cy={y} r="3" class="dot" />)}
+                    </>
+                  )}
+                  {l.id === 'gravity' && (
+                    <>
+                      <path d="M14 20L58 100M58 20L14 100" class="s" />
+                      <path d="M74 40L126 80M126 40L74 80" class="s" />
+                      <path d="M142 56L190 64M190 56L142 64" class="a" />
+                      <circle cx="36" cy="60" r="3" class="dot" /><circle cx="100" cy="60" r="3" class="dot" /><circle cx="166" cy="60" r="3" class="dot" />
+                    </>
+                  )}
+                  {l.id === 'relational' && (
+                    <>
+                      <path d="M40 84L82 26L128 92L168 36M82 26L168 36M40 84L128 92" class="a" />
+                      {[[40, 84], [82, 26], [128, 92], [168, 36]].map(([x, y]) => <circle cx={x} cy={y} r="8" class="node" />)}
+                    </>
+                  )}
+                  {l.id === 'dualities' && (
+                    <>
+                      <circle cx="54" cy="60" r="32" class="s" />
+                      <path d="M54 28L82 76H26Z" class="s" />
+                      <path d="M146 28L174 76H118Z" class="a" />
+                      <circle cx="146" cy="60" r="32" class="a" />
+                      <path d="M92 60H108" class="s dash" />
+                    </>
+                  )}
+                </svg>
+                <div>
+                  <h2>{l.title}</h2>
+                  <p>{l.body}</p>
+                  {l.href && <span class="go">Read more →</span>}
+                </div>
+              </Tag>
+            );
+          })
         }
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="others">
+        {others.map((o) => (
+          <div class="reveal">
+            <h2>{o.title}</h2>
+            <p>{o.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .rcard h2 {
-    font-family: var(--display);
-    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin: 0.5rem 0 0.6rem;
+  .lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem; }
+  .line {
+    display: grid; grid-template-rows: auto 1fr; gap: 1.4rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.8rem;
+    color: var(--ink); transition: border-color .25s, transform .7s ease, opacity .7s ease;
   }
+  .line--open:hover { border-color: rgba(182,240,74,.55); color: var(--ink); }
+  .line > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .line svg { width: 200px; height: 120px; }
+  .line h2, .others h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; }
+  .line h2 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); margin-bottom: .6rem; }
+  .line p, .others p { font-size: .97rem; color: var(--ink-soft); max-width: 52ch; }
+  .go { margin-top: auto; padding-top: 1.1rem; color: var(--accent); font-weight: 500; font-size: .95rem; }
+  .s { stroke: var(--silver); stroke-width: 1.6; }
+  .a { stroke: var(--accent); stroke-width: 1.8; }
+  .s:not([fill]), .a { fill: none; }
+  .dash { stroke-dasharray: 4 4; }
+  .dot { fill: var(--accent); }
+  .node { fill: var(--surface); stroke: var(--silver); stroke-width: 1.8; }
+  .others { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.4rem; }
+  .others h2 { font-size: 1.12rem; margin-bottom: .5rem; }
 </style>

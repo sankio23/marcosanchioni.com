@@ -1,0 +1,286 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { drawHole, drawCurve, caption } from '../../scripts/evaporation';
+const START = 0.8;
+
+const papers = [
+  {
+    year: '2026',
+    title: "Quando un'analogia guida la scienza",
+    href: 'https://doi.org/10.83271/sophia.v18i1.193766',
+    meta: 'with Vincenzo Fano',
+    venue: 'Sophia',
+    adds: 'Black holes were first compared to hot bodies by analogy. We ask what made it rational to keep following that analogy for decades. In Italian.',
+  },
+  {
+    year: '2025',
+    title: 'Peeking Inside the Black Hole',
+    href: 'https://link.springer.com/article/10.1007/s10701-025-00861-2',
+    meta: 'with Enrico Cinti',
+    venue: 'Foundations of Physics',
+    adds: 'Can the interior be described from outside? The strategy that answers the firewall paradox also answers this second version of it.',
+  },
+  {
+    year: '2024',
+    title: 'Beyond the Quantum Membrane Paradigm',
+    href: 'https://link.springer.com/article/10.1007/s10701-024-00758-6',
+    meta: 'with Enrico Cinti',
+    venue: 'Foundations of Physics',
+    adds: 'What is a horizon in a theory where spacetime is no longer fundamental? We look for a description that does not presuppose it.',
+  },
+  {
+    year: '2021',
+    title: 'The Devil in the (Implicit) Details',
+    href: 'https://link.springer.com/article/10.1007/s10773-021-04901-1',
+    meta: 'with Enrico Cinti',
+    venue: 'International Journal of Theoretical Physics',
+    adds: 'Where the argument of this page begins: the firewall paradox depends on treating distant regions as distinct systems.',
+  },
+  {
+    year: '2021',
+    title: 'Humeanism in Light of Quantum Gravity',
+    href: 'https://link.springer.com/article/10.1007/s11229-021-03270-w',
+    meta: 'with Enrico Cinti',
+    venue: 'Synthese',
+    adds: 'If entanglement and spacetime connection are related, as ER=EPR suggests, an old conflict between entanglement and Humean metaphysics can be resolved.',
+  },
+  {
+    year: '2016',
+    title: 'Gravitational Tension, Spacetime Pressure and Black Hole Volume',
+    href: 'https://link.springer.com/article/10.1007/JHEP09(2016)124',
+    meta: 'with Jay Armas and Niels A. Obers',
+    venue: 'Journal of High Energy Physics',
+    adds: 'A physics paper from my first doctorate, on whether a black hole has a volume in the thermodynamic sense.',
+  },
+];
+---
+
+<Layout
+  title="Quantum gravity & black holes — Marco Sanchioni"
+  description="What happens to what falls into a black hole? Marco Sanchioni's research on the information paradox, firewalls and islands, with papers and work in progress."
+>
+  <section class="page-hero">
+    <div class="glow glow--silver glow--a" aria-hidden="true"></div>
+    <div class="wrap reveal">
+      <a href="/research" class="eyebrow">← Research lines</a>
+      <h1 class="question">What happens to what falls into a black hole?</h1>
+      <p class="lead serif intro">
+        Black holes are among the few known objects where gravity and quantum theory have to be used
+        together, and using them together leads to a contradiction. I study what that contradiction
+        can teach us about space, time and information.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--paper2">
+    <div class="wrap">
+      <div class="prose reveal">
+        <h2 class="first">A black hole that disappears</h2>
+        <p>
+          In general relativity a black hole is a region that nothing can leave. In the 1970s
+          Stephen Hawking showed that quantum theory changes the picture: a black hole emits a faint
+          thermal radiation, loses mass and in the end evaporates. According to his calculation the
+          radiation keeps no record of what formed the black hole. Quantum theory, however, requires
+          that the past can always be recovered, at least in principle, from a complete description
+          of the present. This is the information paradox.
+        </p>
+        <p>
+          We can follow the problem in time by asking how strongly the radiation is entangled with
+          the black hole, a quantity measured by its entropy. For Hawking it grows until the end. If
+          quantum theory is right it must reach a maximum, at the so-called Page time, and then
+          return to zero.
+        </p>
+      </div>
+
+      <figure class="fig reveal" id="evaporation">
+        <div class="panels">
+          <svg data-hole viewBox="0 0 430 430" role="img" aria-label="A black hole shrinking while it emits radiation. After the Page time a region of its interior, the island, is marked in the colour of the radiation." set:html={drawHole(START)} />
+          <svg data-curve viewBox="0 0 400 430" role="img" aria-label="Entropy of the radiation over time: it keeps growing in Hawking's calculation, while in the Page curve it returns to zero." set:html={drawCurve(START)} />
+        </div>
+        <div class="control" hidden>
+          <label for="evap-t">Move through the evaporation</label>
+          <input id="evap-t" type="range" min="0" max="100" value={START * 100} />
+        </div>
+        <figcaption aria-live="polite">{caption(START)}</figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <p>
+          Since 2019 physicists have been able to derive the second curve from gravity itself. The
+          result has a surprising consequence: after the Page time a region inside the black hole,
+          called an island, has to be counted as part of the radiation, although the radiation is by
+          then far away.
+        </p>
+
+        <h2>The assumption behind the paradox</h2>
+        <p>
+          The sharpest form of the problem is the firewall paradox, formulated in 2012 by Almheiri,
+          Marolf, Polchinski and Sully. Take a particle emitted late in the evaporation. If the
+          horizon is an ordinary region of space, as general relativity says, the particle is
+          entangled with a partner behind the horizon. If evaporation respects quantum theory, the
+          same particle is entangled with the radiation emitted long before. It cannot be fully
+          entangled with both.
+        </p>
+      </div>
+
+      <figure class="fig reveal">
+        <div class="panels">
+          <svg viewBox="0 0 420 300" role="img" aria-label="The late particle is linked both to its partner behind the horizon and to the early radiation. The two links are incompatible.">
+            <text x="0" y="18" class="t t-hi">The paradox</text>
+            <path d="M150 50V280" class="horizon" /><text x="150" y="298" text-anchor="middle" class="t">horizon</text>
+            <path d="M75 165H205" class="ent" /><path d="M205 165L350 95" class="ent" />
+            <circle cx="75" cy="165" r="13" class="n-in" /><circle cx="205" cy="165" r="13" class="n-out" /><circle cx="350" cy="95" r="13" class="n-out" />
+            <text x="75" y="205" text-anchor="middle" class="t">partner</text>
+            <text x="222" y="205" text-anchor="middle" class="t">late particle</text>
+            <text x="350" y="66" text-anchor="middle" class="t">early radiation</text>
+          </svg>
+          <svg viewBox="0 0 420 300" role="img" aria-label="The partner and the early radiation are enclosed in one region: they are not two independent systems, so the late particle is linked to one system only.">
+            <text x="0" y="18" class="t t-hi">Our proposal</text>
+            <path d="M150 50V280" class="horizon" /><text x="150" y="298" text-anchor="middle" class="t">horizon</text>
+            <path d="M75 165C110 70 230 40 350 95" class="blob" /><path d="M75 165C110 70 230 40 350 95" class="blob-core" />
+            <path d="M205 165L199 82" class="ent" />
+            <circle cx="75" cy="165" r="13" class="n-out" /><circle cx="205" cy="165" r="13" class="n-out" /><circle cx="350" cy="95" r="13" class="n-out" />
+            <text x="75" y="215" text-anchor="middle" class="t">partner</text>
+            <text x="222" y="205" text-anchor="middle" class="t">late particle</text>
+            <text x="338" y="150" text-anchor="middle" class="t">early radiation</text>
+          </svg>
+        </div>
+        <figcaption>In the paradox, one particle has to be fully entangled with two systems. If the partner and the early radiation belong to a single system, the conflict does not arise.</figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <p>
+          With Enrico Cinti I have argued that the paradox rests on an assumption that is rarely
+          stated: two regions that cannot exchange signals are two distinct systems. We call it
+          spacetime distinctness. In ordinary physics it works very well. In a black hole it can
+          fail, and once we give it up the interior and the distant radiation can be parts of the
+          same system. We found the same idea at work in proposals that look unrelated, from the
+          ER=EPR conjecture to islands.
+        </p>
+        <p>
+          If this is correct, distance is not enough to make two systems distinct, and this is
+          something that black holes can teach us about space in general.
+        </p>
+
+        <h2>What I am working on</h2>
+        <p>
+          The first question is what the word <em>information</em> means in the paradox. Entropy can
+          measure our ignorance of a system, or its correlations with another system, and the story
+          of the evaporation changes with the reading we choose. I presented this work in Lugano in
+          May 2026 (<a href="/assets/Sanchioni-Black-Hole-Information-Lugano-2026-slides.pdf">slides</a>).
+        </p>
+        <p>
+          The second question, with Enrico Cinti, is whether thermodynamics belongs to black holes
+          alone or to gravity in general, and whether gravity has phases, as matter does. We
+          presented it in Stockholm in October 2026
+          (<a href="/assets/Cinti-Sanchioni-Gravitational-Phases-Stockholm-2026-slides.pdf">slides</a>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-intro reveal"><h2>Papers</h2></div>
+      {
+        papers.map((p) => (
+          <article class="pub reveal">
+            <div class="year">{p.year}</div>
+            <div>
+              <h3><a href={p.href} target="_blank" rel="noopener">{p.title}</a></h3>
+              <p class="meta">{p.meta} · <span class="venue">{p.venue}</span></p>
+              <p class="abstract">{p.adds}</p>
+            </div>
+          </article>
+        ))
+      }
+      <div class="more reveal">
+        <div>
+          <h3>Books, in Italian</h3>
+          <p>
+            <a href="https://www.carocci.it/prodotto/i-paradossi-dei-buchi-neri" target="_blank" rel="noopener"><em>I paradossi dei buchi neri</em></a>,
+            with Enrico Cinti, is the place to start.
+            <a href="https://edizionicittanuova.it/prodotto/uneuristica-del-paradosso/" target="_blank" rel="noopener"><em>Un'euristica del paradosso</em></a>
+            looks at paradoxes as guides to discovery.
+          </p>
+        </div>
+        <div>
+          <h3>Elsewhere in quantum gravity</h3>
+          <p>
+            On <a href="https://link.springer.com/article/10.1007/s10701-025-00819-4" target="_blank" rel="noopener">spacetime that is indeterminate and yet fundamental</a>,
+            and on <a href="https://doi.org/10.1017/psa.2025.10146" target="_blank" rel="noopener">whether time can emerge in quantum cosmology</a>.
+          </p>
+        </div>
+        <div>
+          <h3>From the Notes</h3>
+          <p>
+            <a href="/blog/what-it-means-to-have-information/">What It Means for an Electron to Have Information</a><br />
+            <a href="/blog/t-duality-uncertainty/">T-Duality and the Uncertainty Relations</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { drawHole, drawCurve, caption } from '../../scripts/evaporation';
+  const fig = document.querySelector<HTMLElement>('#evaporation');
+  const input = fig?.querySelector<HTMLInputElement>('input');
+  const hole = fig?.querySelector('[data-hole]');
+  const curve = fig?.querySelector('[data-curve]');
+  const cap = fig?.querySelector('figcaption');
+  if (fig && input && hole && curve && cap) {
+    fig.querySelector<HTMLElement>('.control')!.hidden = false;
+    input.addEventListener('input', () => {
+      const t = Number(input.value) / 100;
+      hole.innerHTML = drawHole(t);
+      curve.innerHTML = drawCurve(t);
+      const c = caption(t);
+      if (cap.textContent !== c) cap.textContent = c;
+    });
+  }
+</script>
+
+<style>
+  .question { max-width: 17ch; }
+  .intro { max-width: 58ch; }
+  .prose .first { margin-top: 0; }
+  .fig { margin-block: clamp(2.2rem, 5vw, 3.6rem); max-width: 60rem; }
+  .fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .fig figcaption {
+    margin-top: 1rem; max-width: 62ch; min-height: 3.3em;
+    font-size: .95rem; color: var(--ink-soft);
+  }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+  .control { display: grid; gap: .5rem; margin-top: 1.2rem; max-width: 30rem; }
+  .control[hidden] { display: none; }
+  .control label { font-size: .9rem; color: var(--ink); font-weight: 500; }
+  .control input { width: 100%; accent-color: var(--accent); height: 2rem; cursor: pointer; }
+  .fig :global(.t) { font: 400 16px var(--body); fill: var(--ink-soft); }
+  .fig :global(.t-hi) { fill: var(--ink); font-weight: 600; }
+  .fig :global(.t-island) { font: 600 17px var(--body); fill: var(--ink); paint-order: stroke; stroke: #16200a; stroke-width: 5px; }
+  .fig :global(.hole) { fill: #000; stroke: var(--silver); stroke-width: 2; }
+  .fig :global(.island) { fill: rgba(182,240,74,.3); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .fig :global(.q) { fill: var(--accent); }
+  .fig :global(.link) { stroke: var(--accent); stroke-opacity: .38; stroke-width: 1; }
+  .fig :global(.axis) { fill: none; stroke: var(--ink-dim); stroke-width: 1.2; }
+  .fig :global(.tick) { stroke: var(--ink-dim); stroke-width: 1; stroke-dasharray: 3 5; }
+  .fig :global(.c-hawking) { fill: none; stroke: var(--silver); stroke-width: 2; stroke-dasharray: 7 6; }
+  .fig :global(.c-page) { fill: none; stroke: var(--accent); stroke-opacity: .35; stroke-width: 3; }
+  .fig :global(.c-done) { fill: none; stroke: var(--accent); stroke-width: 3.5; }
+  .fig :global(.now) { fill: var(--ink); stroke: var(--bg-2); stroke-width: 3; }
+  .horizon { stroke: var(--ink-dim); stroke-width: 1.5; stroke-dasharray: 5 6; }
+  .ent { stroke: var(--accent); stroke-width: 3; }
+  .n-out { fill: var(--accent); }
+  .n-in { fill: var(--bg-2); stroke: var(--silver); stroke-width: 2.5; }
+  .blob { fill: none; stroke: rgba(182,240,74,.16); stroke-width: 58; stroke-linecap: round; }
+  .blob-core { fill: none; stroke: rgba(182,240,74,.55); stroke-width: 1.5; stroke-dasharray: 5 6; }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.2rem; margin-top: 3rem; }
+  .more h3 { font-size: 1.05rem; margin-bottom: .6rem; }
+  .more p { font-size: .95rem; color: var(--ink-soft); }
+  @media (max-width: 700px) {
+    .panels { grid-template-columns: 1fr; }
+    .fig :global(.t) { font-size: 18px; }
+  }
+</style>
