@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
+import { main } from '../data/research';
 ---
 
 <Layout
@@ -35,21 +36,13 @@ import { site } from '../data/site';
         <h2>Research areas</h2>
       </div>
       <div class="grid-research">
-        <article class="rcard reveal">
-          <span class="num">01</span>
-          <h3>Quantum gravity &amp; black holes</h3>
-          <p>Information loss, firewalls, and holography as a window into quantum gravity.</p>
-        </article>
-        <article class="rcard reveal">
-          <span class="num">02</span>
-          <h3>Relational quantum mechanics</h3>
-          <p>Measurement, entanglement, and the status of quantum information.</p>
-        </article>
-        <article class="rcard reveal">
-          <span class="num">03</span>
-          <h3>Non-relativistic gravity &amp; spacetime</h3>
-          <p>Newton–Cartan and Carrollian geometries, torsion, and the structure of time.</p>
-        </article>
+        {main.slice(0, 3).map((l, i) => (
+          <a href={l.href} class="rcard reveal">
+            <span class="num">{`0${i + 1}`}</span>
+            <h3>{l.title}</h3>
+            <p>{l.body}</p>
+          </a>
+        ))}
       </div>
       <div class="reveal btn-row btn-row--spaced">
         <a href="/research" class="btn btn--ghost">All research lines →</a>

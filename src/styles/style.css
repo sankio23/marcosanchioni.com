@@ -270,6 +270,7 @@ h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; }
 }
 .rcard:hover { transform: translateY(-4px); border-color: rgba(182,240,74,.45); box-shadow: 0 24px 50px -28px rgba(0,0,0,.8); }
 .rcard .num { font-family: var(--display); font-weight: 700; font-size: .8rem; color: var(--accent); letter-spacing: .1em; }
+a.rcard { color: var(--ink); }
 .rcard h3 { margin: .5rem 0 .6rem; }
 .rcard p { font-size: .95rem; color: var(--ink-soft); }
 .rcard::after {
